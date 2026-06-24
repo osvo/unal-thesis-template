@@ -1,0 +1,25 @@
+# Archivos auxiliares generados por LaTeX y latexmk.
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.synctex(busy)
+*.toc
+
+# PDF compilado localmente.
+main.pdf
+/build/
+
+# Archivos habituales del sistema operativo y del editor.
+.DS_Store
+Thumbs.db
+*.swp
+*~

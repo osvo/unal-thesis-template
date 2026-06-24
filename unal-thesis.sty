@@ -1,0 +1,141 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{unal-thesis}[2026/06/24 Plantilla comunitaria no oficial UNAL]
+
+% ---------------------------------------------------------------------------
+% PAQUETES
+% ---------------------------------------------------------------------------
+
+% fontspec permite utilizar directamente archivos OpenType con XeLaTeX.
+\RequirePackage{fontspec}
+
+% babel adapta nombres automáticos, separación silábica y convenciones
+% tipográficas. Español es el idioma principal e inglés queda disponible para
+% el abstract mediante \selectlanguage{english}.
+\RequirePackage[main=spanish,english]{babel}
+
+% geometry define los márgenes de impresión de forma explícita.
+\RequirePackage[
+  a4paper,
+  top=2.5cm,
+  bottom=2.5cm,
+  left=3cm,
+  right=2.5cm,
+  headheight=15pt
+]{geometry}
+
+% graphicx inserta el escudo y las figuras del documento.
+\RequirePackage{graphicx}
+
+% xcolor permite declarar y utilizar la paleta institucional.
+\RequirePackage{xcolor}
+
+% microtype mejora el espaciado y la justificación de los párrafos.
+\RequirePackage{microtype}
+
+% parskip separa párrafos verticalmente y evita la sangría inicial.
+\RequirePackage{parskip}
+
+% setspace controla el interlineado global.
+\RequirePackage{setspace}
+
+% fancyhdr personaliza encabezados y numeración de página.
+\RequirePackage{fancyhdr}
+
+% amsmath y amssymb proporcionan entornos y símbolos matemáticos estándar.
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+
+% booktabs crea tablas con reglas tipográficas de mejor calidad.
+\RequirePackage{booktabs}
+
+% natbib habilita citas autor-año como \citet y \citep.
+\RequirePackage[round]{natbib}
+
+% lipsum genera texto de relleno. Elimínelo junto con sus usos cuando reemplace
+% todos los ejemplos por contenido real.
+\RequirePackage{lipsum}
+
+% hyperref crea enlaces, marcadores y metadatos accesibles en el PDF. Se carga
+% al final para integrarse correctamente con los demás paquetes.
+\RequirePackage{hyperref}
+
+% ---------------------------------------------------------------------------
+% TIPOGRAFÍA ANCÍZAR
+% ---------------------------------------------------------------------------
+% Solo se incluyen los cuatro estilos necesarios de cada familia para mantener
+% el repositorio pequeño: regular, negrita, cursiva y negrita cursiva.
+
+\setmainfont[
+  Path=fonts/,
+  Extension=.otf,
+  UprightFont=AncizarSerif,
+  BoldFont=AncizarSerif-Bold,
+  ItalicFont=AncizarSerif-Italic,
+  BoldItalicFont=AncizarSerif-BoldItalic
+]{AncizarSerif}
+
+\setsansfont[
+  Path=fonts/,
+  Extension=.otf,
+  UprightFont=AncizarSans,
+  BoldFont=AncizarSans-Bold,
+  ItalicFont=AncizarSans-Italic,
+  BoldItalicFont=AncizarSans-BoldItalic
+]{AncizarSans}
+
+% ---------------------------------------------------------------------------
+% COLORES
+% ---------------------------------------------------------------------------
+% Valores tomados como referencia de la identidad visual institucional.
+
+\definecolor{UNALGreen}{RGB}{148,180,59}
+\definecolor{UNALRed}{RGB}{166,28,49}
+\definecolor{UNALDarkGreen}{RGB}{70,107,63}
+\definecolor{UNALDarkRed}{RGB}{118,35,47}
+\definecolor{UNALDarkGray}{RGB}{86,90,92}
+\definecolor{UNALLightGray}{RGB}{177,178,176}
+
+% ---------------------------------------------------------------------------
+% COMPOSICIÓN Y NAVEGACIÓN
+% ---------------------------------------------------------------------------
+
+% Interlineado moderado para lectura académica.
+\setstretch{1.2}
+
+% Profundidad de numeración y tabla de contenido hasta subsecciones.
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% Encabezado con la sección actual y número de página centrado al pie.
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\slshape\rightmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Actualiza el texto del encabezado cuando cambia la sección.
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+
+% Colores de enlaces y metadatos del PDF.
+\hypersetup{
+  colorlinks=true,
+  linkcolor=UNALDarkRed,
+  citecolor=UNALDarkGreen,
+  urlcolor=UNALDarkRed,
+  pdftitle={\ThesisTitle},
+  pdfauthor={\AuthorName},
+  pdfsubject={\DocumentType},
+  pdfkeywords={\KeywordsEs}
+}
+
+% Comando de conveniencia para escribir conjuntos de números reales.
+\newcommand{\R}{\mathbb{R}}
+
+% Comando de conveniencia para diferenciales rectas y bien espaciadas.
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+% Comando de conveniencia para resaltar texto con el rojo institucional.
+\newcommand{\UNALEmph}[1]{\textcolor{UNALDarkRed}{\textbf{#1}}}
+
+\endinput

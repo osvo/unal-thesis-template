@@ -1,0 +1,48 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+%
+% Archivo principal de la plantilla.
+% Compile con XeLaTeX porque la tipografía Ancízar se carga mediante fontspec.
+\documentclass[a4paper,12pt,oneside,openany]{book}
+
+% Datos editables del trabajo: título, autor, programa, dirección, etc.
+\input{config}
+
+% Estilo visual, paquetes y configuración general de la plantilla.
+\usepackage{unal-thesis}
+
+\begin{document}
+
+% La portada se genera antes de activar la numeración romana del frontmatter.
+% Esto evita destinos PDF duplicados entre la portada y el resumen.
+\hypersetup{pageanchor=false}
+\include{frontmatter/cover}
+\hypersetup{pageanchor=true}
+
+% Páginas iniciales sin numeración de capítulos.
+\frontmatter
+\include{frontmatter/abstracts}
+
+\tableofcontents
+
+% Active estas listas si el documento contiene varias figuras o tablas.
+% \listoffigures
+% \listoftables
+
+% Contenido principal numerado.
+\mainmatter
+\include{chapters/introduction}
+\include{chapters/development}
+\include{chapters/conclusions}
+
+% Ejemplo de apéndice. Descomente estas líneas cuando lo necesite.
+% \appendix
+% \include{chapters/appendix}
+
+% Bibliografía con citas tipo autor-año mediante natbib.
+\backmatter
+\addcontentsline{toc}{chapter}{\bibname}
+\bibliographystyle{apalike}
+\bibliography{bibliography/references}
+
+\end{document}
